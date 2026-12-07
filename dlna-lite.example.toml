@@ -1,0 +1,35 @@
+[server]
+bind = "0.0.0.0:8200"
+ssdp = true
+# Set this to the NAS LAN address if automatic interface selection is wrong.
+# advertise_ip = "192.168.1.25"
+
+[device]
+name = "dlna-lite"
+# A persistent UUID is generated in uuid_file when uuid is omitted.
+uuid_file = "dlna-lite.uuid"
+
+# [device.icon]
+# path = "icon.png"
+# width = 64
+# height = 64
+# depth = 24
+
+[library]
+roots = ["media"]
+# Polling interval for external catalog adapters.
+refresh_seconds = 30
+# Optional rate limit for the first build and manual scans. Defaults to 0 (unlimited).
+# scan_files_per_second = 200
+
+[database]
+kind = "sqlite"
+path = "dlna-lite.sqlite3"
+scan = true
+
+[auth]
+# Unset admin_token_env to keep the refresh endpoint disabled.
+# admin_token_env = "DLNA_LITE_ADMIN_TOKEN"
+# Optional. The player must support HTTP Basic authentication.
+# media_user = "player"
+# media_password_env = "DLNA_LITE_MEDIA_PASSWORD"
